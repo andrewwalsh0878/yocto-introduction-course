@@ -1,0 +1,12 @@
+CROSS_COMPILE=aarch64-linux-gnu-
+aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+rm -f *.o *.so hello
+aarch64-linux-gnu-gcc -c -o main.o main.c
+aarch64-linux-gnu-gcc -c -fpic -o message.o message.c
+aarch64-linux-gnu-gcc -shared -o libmessage.so message.o
+aarch64-linux-gnu-gcc -L. -o hello main.o -lc -lmessage
+Build exit status: 0
