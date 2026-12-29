@@ -1,0 +1,20 @@
+# RPI 4 config.txt.
+# (Iomico Introduction to Embedded Linux course, Lesson 2 Homework)
+# See https://www.raspberrypi.com/documentation/computers/config_txt.html
+# Andrew Walsh, 29th Dec 2026
+
+# Start and fixup files: don't need debug, extended camera or cut-down variants...
+start_file=startup4.elf
+fixup_file=fixup4.dat
+
+# Enable the UART
+enable_uart=1
+
+# Load u-boot.bin as the kernel.
+kernel=u-boot.bin
+
+# Select 64-bit mode (for a 64-bit board).
+arm_64bit=1
+
+# Apply the disable-bt overlay.
+dtoverlay=disable-bt.dtb0
